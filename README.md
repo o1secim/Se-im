@@ -107,7 +107,7 @@ Ana səhifə və test səhifələrində `AdSlot` sabit 90/250 px hündürlük sa
 
 Haqqımızda, əlaqə, məxfilik və istifadə şərtləri səhifələri hazırdır. Məxfilik və istifadə şərtləri yayımdan əvvəl sayt sahibinin real məlumatları və yerli hüquqi tələblərlə uyğunlaşdırılmalı, hüquqşünas tərəfindən yoxlanmalıdır. Cookie banneri seçimləri brauzerdə saxlayır; hazırda analitika və reklam izləyiciləri aktiv deyil və gələcəkdə əlavə olunarsa razılıq seçiminə tabe edilməlidir. Canlı saytdan əvvəl `NEXT_PUBLIC_CONTACT_EMAIL` təyin edin.
 
-DİM Cron hər gün saat 05:00 UTC-də yalnız `dim.gov.az` domenindəki `DIM_EXAM_SOURCE_URL` səhifəsini oxuyur. Tarix və qeydiyyat məlumatları dəyişəndə dəyişiklik yüksək risk kimi saxlanılır; təqvimə və ana səhifə geri sayımına yalnız inzibatçı təsdiqindən sonra düşür. Rəsmi səhifə ünvanı və AI açarları yerləşdirmə mühitində sazlanmalıdır.
+DİM Cron hər gün saat 03:00 UTC-də (Azərbaycan vaxtı ilə 07:00) yalnız `dim.gov.az` domenindəki `DIM_EXAM_SOURCE_URL` səhifəsini oxuyur. Tarix və qeydiyyat məlumatları dəyişəndə dəyişiklik yüksək risk kimi saxlanılır; təqvimə və ana səhifə geri sayımına yalnız inzibatçı təsdiqindən sonra düşür. Rəsmi səhifə ünvanı və AI açarları yerləşdirmə mühitində sazlanmalıdır.
 
 ## Admin AI Agent
 
@@ -115,7 +115,7 @@ Agentin birinci mərhələsi `/api/cron/agent-signals` vasitəsilə GA4, Search 
 
 Vercel-də `GOOGLE_SERVICE_ACCOUNT_JSON`, `GA4_PROPERTY_ID`, `GSC_SITE_URL`, `GOOGLE_TRENDS_RSS_URL`, `CBAR_RATE_URL`, `GROQ_API_KEY`, `GROQ_MODEL`, `INDEXNOW_KEY` və `NEXT_PUBLIC_SITE_URL` dəyişənlərini sazlayın. Google xidmət hesabına GA4 oxuma və Search Console oxuma icazəsi verilməlidir. `CBAR_RATE_URL` boş saxlanarsa agent Azərbaycan Mərkəzi Bankının rəsmi tarixli XML ünvanlarını yoxlayır. Xarici mənbələr üçün robots.txt yoxlanılır, sorğular arasında gözləmə və tanıdıcı User-Agent tətbiq olunur.
 
-Hər dəqiqəlik cron Vercel-in uyğun planını tələb edə bilər; yerləşdirmə planı bu sıxlığı dəstəkləmirsə, Cron tezliyini planın icazə verdiyi intervala uyğunlaşdırın. Agent gündə ən çox bir fürsəti LLM-ə göndərir, gündəlik token büdcəsini və yayım siyasətini `/admin` panelindən tətbiq edir. `KILL SWITCH` avtomatik qərar və yayımı dayandırır, siqnal toplama isə davam edir. Aşağı riskli, fakt-yoxlamadan keçmiş və siyasətdəki etibar həddinə çatan məzmun avtomatik yayımlana bilər; digər məzmun inzibatçı təsdiqini gözləyir.
+Vercel Hobby planında Cron hər tapşırıq üçün gündə bir dəfə işləyə bilər və təyin olunmuş vaxtdan təxminən 59 dəqiqəyədək yayınə bilər. Buna uyğun olaraq `vercel.json` tapşırıqları UTC ilə belə bölür: məzmun yeniləmə 00:00, DİM 03:00, siqnallar 06:00, agent qərarı 12:00, texniki baxış 18:00; həftəlik bülleten bazar ertəsi 15:00. Bu rejimdə siqnallar dəqiqəlik deyil, gündəlik toplanır. Agent gündə ən çox bir fürsəti LLM-ə göndərir, gündəlik token büdcəsini və yayım siyasətini `/admin` panelindən tətbiq edir. `KILL SWITCH` avtomatik qərar və yayımı dayandırır, siqnal toplama isə davam edir. Aşağı riskli, fakt-yoxlamadan keçmiş və siyasətdəki etibar həddinə çatan məzmun avtomatik yayımlana bilər; digər məzmun inzibatçı təsdiqini gözləyir.
 
 `TRY AZN` fürsəti yalnız Mərkəzi Bankın rəsmi TRY/AZN məlumatı olduqda `/valyuta/azn-try-cevirici` səhifəsinə yönləndirilir. Səhifədə interaktiv çevirmə, mənbə və yenilənmə tarixi göstərilir. Digər agent məzmunu `/guide/[slug]` ünvanında göstərilir. Dəyişikliklər, versiya tarixçəsi, geri qaytarma və indekslənmə qərarı `/admin` panelindədir; dərc edilən səhifələr sitemap-ə daxil edilir və IndexNow bildirişi göndərilir. Gündəlik texniki baxış 48 saat ərzindəki və 90 gündür yenilənməyən səhifələr üçün, GA4 artım siqnallarının olmamasına əsaslanan inzibatçı tövsiyəsi yaradır; bu siqnal trafikin tam hesabatı kimi qəbul edilməməlidir. Canlı Groq/Google axınını yoxlamaq üçün deployment mühitində etibarlı API açarları və xidmət hesabı sazlanmalıdır.
 
@@ -149,7 +149,7 @@ Kod artıq qeydiyyat açarlarını repoya daxil etmədən qəbul etməyə hazır
 
 1. **GitHub** — private repository yaradıb bu kodu ora göndərin.
 2. **Neon və ya PostgreSQL provayderi** — production database yaradın və migration deploy edin.
-3. **Vercel Pro** — kommersiya yayımlaması və dəqiqəlik agent cron-ları üçün uyğun planı seçin; Hobby planla bu cron tezliklərini və kommersiya istifadəsini nəzərdə tutmayın.
+3. **Vercel Hobby** — şəxsi layihəni gündəlik Cron ilə yerləşdirə bilərsiniz. Dəqiqəlik Cron lazımdırsa, Vercel planını yüksəltmək və qiymət/şərtləri yoxlamaq tələb olunur.
 4. **Groq** — chatbot, agent və həftəlik bülleten üçün API key/model yaradın.
 5. **Resend** — göndərən domeni təsdiqləyin, `RESEND_API_KEY` və `NEWSLETTER_FROM` qurun.
 6. **Google Cloud / Search Console** — yalnız GA4 və Search Console siqnalları istənirsə service account yaradıb müvafiq property icazələri verin.

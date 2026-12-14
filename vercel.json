@@ -2,27 +2,27 @@
   "crons": [
     {
       "path": "/api/cron/refresh-content",
-      "schedule": "0 */6 * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/dim-calendar",
-      "schedule": "0 5 * * *"
+      "schedule": "0 3 * * *"
     },
     {
       "path": "/api/cron/agent-signals",
-      "schedule": "* * * * *"
-    },
-    {
-      "path": "/api/cron/admin-agent",
-      "schedule": "* * * * *"
-    },
-    {
-      "path": "/api/cron/agent-maintenance",
       "schedule": "0 6 * * *"
     },
     {
+      "path": "/api/cron/admin-agent",
+      "schedule": "0 12 * * *"
+    },
+    {
+      "path": "/api/cron/agent-maintenance",
+      "schedule": "0 18 * * *"
+    },
+    {
       "path": "/api/cron/newsletter-draft",
-      "schedule": "0 6 * * 1"
+      "schedule": "0 15 * * 1"
     }
   ]
 }
